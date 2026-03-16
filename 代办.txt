@@ -1,0 +1,359 @@
+必须掌握的 Python 内容
+基础（一定要）
+
+变量
+
+函数
+
+类（class）
+
+列表 / 字典
+
+文件操作
+
+例如：
+
+songs = []
+稍进阶（很重要）
+
+面向对象（OOP）
+
+模块 import
+
+异常处理
+
+try:
+    pass
+except:
+    pass
+
+
+
+② GUI 编程（做软件界面）⭐⭐⭐⭐⭐
+
+否则你的程序只有黑窗口。
+
+推荐：
+
+✅ PyQt6（强烈推荐）
+
+它可以做出：
+
+真正的软件窗口
+
+按钮
+
+列表
+
+播放器界面
+
+类似：
+
+网易云音乐
+
+QQ音乐
+
+Windows软件
+
+你会学：
+
+窗口
+
+按钮点击
+
+表格列表
+
+信号与槽（事件系统）
+
+③ 数据库连接（Python ↔ SQL Server）⭐⭐⭐⭐
+
+SQL 写好了，但程序怎么访问？
+
+需要学习：
+
+pyodbc（连接库）
+
+作用：
+
+Python → SQL Server
+
+示例：
+
+cursor.execute("SELECT * FROM Music")
+
+你要理解：
+
+连接数据库
+
+执行 SQL
+
+读取结果
+
+④ 文件与多媒体操作 ⭐⭐⭐⭐
+
+因为你要播放本地音乐。
+
+需要学习：
+
+文件路径操作
+import os
+
+比如：
+
+os.listdir("D:/Music")
+音乐播放库
+
+推荐：
+
+pygame
+或
+python-vlc（更专业）
+
+它负责：
+
+打开 mp3 → 播放声音
+
+
+
+
+
+
+
+
+阶段1：数据库出现
+阶段2：Python能读数据库
+阶段3：出现GUI窗口
+阶段4：歌曲显示出来
+阶段5：点击能播放
+阶段6：自动导入音乐
+
+
+
+
+🚀 第 1 阶段（第1-3天）
+🎯 目标：数据库活起来
+学什么
+
+SQL 基础
+
+SSMS 操作
+
+同时制作什么
+
+建立音乐数据库。
+
+你要完成：
+
+创建数据库：
+
+CREATE DATABASE MusicPlayer;
+
+创建表：
+
+CREATE TABLE Music (
+    MusicId INT PRIMARY KEY IDENTITY(1,1),
+    Title NVARCHAR(200),
+    FilePath NVARCHAR(500),
+    Duration INT
+);
+
+插入测试数据：
+
+INSERT INTO Music (Title, FilePath, Duration)
+VALUES ('Test','D:\music\test.mp3',200);
+
+✅ 成果：
+
+你拥有一个真正的软件后端
+🚀 第 2 阶段（第4-6天）
+🎯 目标：Python 连接数据库
+
+这是第一次“魔法时刻”。
+
+学什么
+
+Python 基础
+
+pip 安装库
+
+pyodbc
+
+安装：
+
+pip install pyodbc
+制作功能
+
+写第一个程序读取数据库。
+
+import pyodbc
+
+conn = pyodbc.connect(
+    "DRIVER={SQL Server};"
+    "SERVER=localhost;"
+    "DATABASE=MusicPlayer;"
+    "Trusted_Connection=yes;"
+)
+
+cursor = conn.cursor()
+cursor.execute("SELECT * FROM Music")
+
+for row in cursor:
+    print(row)
+
+✅ 成果：
+
+Python ←→ SQL Server 成功通信
+
+这一步非常关键。
+
+🚀 第 3 阶段（第7-10天）
+🎯 目标：出现软件窗口
+学什么
+
+PyQt6 基础
+
+安装：
+
+pip install PyQt6
+制作功能
+
+创建窗口：
+
+from PyQt6.QtWidgets import QApplication, QWidget
+import sys
+
+app = QApplication(sys.argv)
+
+window = QWidget()
+window.setWindowTitle("My Music Player")
+window.resize(600,400)
+window.show()
+
+app.exec()
+
+✅ 成果：
+
+你的软件第一次出现窗口
+
+（成就感会很强）
+
+🚀 第 4 阶段（第11-14天）
+🎯 目标：数据库数据显示到界面
+
+学：
+
+表格控件（QTableWidget）
+
+制作：
+
+数据库歌曲 → GUI列表
+
+效果：
+
+--------------------------------
+歌曲名
+Test Song
+--------------------------------
+
+✅ 成果：
+
+GUI 不再是假界面，而是活数据。
+
+🚀 第 5 阶段（第15-18天）
+🎯 目标：点击播放音乐
+
+学习：
+
+pip install python-vlc
+
+播放：
+
+import vlc
+
+player = vlc.MediaPlayer("D:/music/test.mp3")
+player.play()
+
+制作：
+
+点击歌曲 → 播放
+
+✅ 成果：
+
+🎉 你已经写出真正播放器核心。
+
+🚀 第 6 阶段（第19-25天）
+🎯 目标：自动扫描音乐
+
+学习：
+
+os
+
+文件遍历
+
+import os
+
+for file in os.listdir("D:/Music"):
+    print(file)
+
+制作：
+
+扫描文件夹
+↓
+自动写入数据库
+
+
+
+第一阶段
+
+学 GUI 基础
+
+1 创建窗口
+2 按钮
+3 文本
+4 布局
+
+第二阶段
+
+做播放器界面
+
+1 封面
+2 播放按钮
+3 进度条
+4 歌曲列表
+
+第三阶段
+
+加入音乐播放
+
+1 加载音乐
+2 播放
+3 暂停
+4 进度同步
+
+第四阶段
+
+连接数据库
+
+你之前不是建了 music 表嘛。
+
+就可以：
+
+扫描音乐
+
+存入数据库
+
+GUI读取数据库
+
+显示列表
+
+
+
+
+
+
+
+
+
+
+
+
